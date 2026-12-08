@@ -1,0 +1,138 @@
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --ink: #1d1d1b;
+  --muted: #6b6a65;
+  --line: #e2e0d8;
+  --accent: #2f6fdb;
+  --cost: #c0392b;
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161614;
+    --card: #21211e;
+    --ink: #eeede8;
+    --muted: #a3a29c;
+    --line: #34332f;
+    --accent: #6c9bf0;
+    --cost: #ef6b5b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.top, .layout, .foot { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.top { padding-top: 32px; }
+h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.lead { margin: 0 0 24px; color: var(--muted); max-width: 65ch; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 1.05rem; margin: 0 0 10px; }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: .95rem;
+}
+.row input, .row select { width: 200px; flex-shrink: 0; }
+.row input[type="number"] { text-align: right; }
+
+.hint { color: var(--muted); font-size: .85rem; margin: 6px 0; }
+
+input, select, button {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+input:focus, select:focus, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input:disabled, select:disabled { opacity: .4; }
+
+.choices { border: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
+.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: .95rem; }
+
+.schedule { display: grid; gap: 6px; margin: 10px 0; }
+.day {
+  display: grid;
+  grid-template-columns: 84px 1.2fr 1.05fr 1.05fr 1.1fr;
+  gap: 6px;
+  align-items: center;
+}
+.day select, .day input { width: 100%; min-width: 0; padding: 6px; font-size: .9rem; }
+.day.off .day-name { color: var(--muted); }
+.day-name { font-size: .92rem; }
+
+.more { margin-top: 12px; }
+.more summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
+
+.actions { display: flex; gap: 10px; margin-bottom: 24px; }
+button.ghost { cursor: pointer; background: transparent; }
+button.ghost:hover { background: var(--card); }
+
+.result {
+  position: sticky;
+  top: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--cost);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.result .q { margin: 0; color: var(--muted); font-size: .95rem; }
+.result .big {
+  margin: 4px 0 0;
+  font-size: 2.4rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.result .big span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.result .sub { margin: 4px 0 16px; color: var(--muted); }
+
+.breakdown { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.breakdown .line { display: flex; justify-content: space-between; gap: 8px; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.breakdown small { color: var(--muted); }
+.meter { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 4px 0 2px; }
+.meter span { display: block; height: 100%; background: var(--cost); opacity: .8; }
+.time { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: .95rem; }
+
+.foot { color: var(--muted); font-size: .85rem; padding-bottom: 32px; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .result { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .row input, .row select { width: 100%; }
+  .day { grid-template-columns: 1fr 1fr; }
+  .day-name { grid-column: 1 / -1; font-weight: 600; }
+}

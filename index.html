@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Cuánto me cuesta trabajar aquí?</title>
+  <meta name="description" content="Calculá en pesos uruguayos cuánto te cuesta por mes trabajar en un lugar: transporte, comida, home office y tipo de contrato.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>¿Cuánto me cuesta trabajar <span id="titlePlace">aquí</span>?</h1>
+    <p class="lead">Cargá dónde vivís, dónde queda el trabajo, cómo vas, tus días y horarios, lo que gastás trabajando desde casa y tu tipo de contrato. Te decimos cuánto te cuesta por mes, en pesos uruguayos.</p>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="form" autocomplete="off">
+
+      <section class="card">
+        <h2>1. El trabajo</h2>
+        <label class="row">Nombre del trabajo o empresa
+          <input type="text" name="workplace" placeholder="Ej.: la oficina nueva">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>2. Ubicaciones</h2>
+        <label class="row">Dónde vivís
+          <select name="home" class="place-select"></select>
+        </label>
+        <label class="row">Dónde queda el trabajo
+          <select name="work" class="place-select"></select>
+        </label>
+        <label class="row">Distancia de ida (km)
+          <input type="number" name="kmOverride" min="0" step="0.1" placeholder="auto">
+        </label>
+        <p class="hint" id="kmHint"></p>
+      </section>
+
+      <section class="card">
+        <h2>3. Días, horarios y transporte</h2>
+        <p class="hint">Para cada día marcá si vas al trabajo, trabajás desde casa o no trabajás. El horario define si almorzás o cenás en el trabajo.</p>
+        <div class="schedule" id="schedule"></div>
+
+        <details class="more">
+          <summary>Ajustes de transporte</summary>
+          <label class="row">Precio del boleto de ida (vacío = automático)
+            <input type="number" name="transport.busFare" min="0" step="1" placeholder="auto">
+          </label>
+          <label class="row">Precio de la nafta por litro
+            <input type="number" name="transport.fuelPrice" min="0" step="0.01">
+          </label>
+          <label class="row">Consumo del auto (litros cada 100 km)
+            <input type="number" name="transport.carConsumption" min="0" step="0.1">
+          </label>
+          <label class="row">Desgaste del auto por km (cubiertas, service)
+            <input type="number" name="transport.carWearPerKm" min="0" step="0.5">
+          </label>
+          <label class="row">Estacionamiento del auto por día
+            <input type="number" name="transport.parking" min="0" step="1">
+          </label>
+          <label class="row">Peajes por día
+            <input type="number" name="transport.tolls" min="0" step="1">
+          </label>
+          <label class="row">Consumo de la moto (litros cada 100 km)
+            <input type="number" name="transport.motoConsumption" min="0" step="0.1">
+          </label>
+          <label class="row">Estacionamiento de la moto por día
+            <input type="number" name="transport.motoParking" min="0" step="1">
+          </label>
+          <label class="row">Taxi / app: bajada de bandera
+            <input type="number" name="transport.taxiFlag" min="0" step="1">
+          </label>
+          <label class="row">Taxi / app: precio por km
+            <input type="number" name="transport.taxiPerKm" min="0" step="1">
+          </label>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>4. Comida en días presenciales</h2>
+        <fieldset class="choices">
+          <label><input type="radio" name="meals.style" value="afuera"> Compro la comida cerca del trabajo</label>
+          <label><input type="radio" name="meals.style" value="vianda"> Llevo vianda de casa</label>
+        </fieldset>
+        <label class="row">Precio de comer afuera (vacío = según la zona)
+          <input type="number" name="meals.outPrice" min="0" step="1" placeholder="auto">
+        </label>
+        <label class="row">Lo que te cuesta la misma comida en casa
+          <input type="number" name="meals.homePrice" min="0" step="1">
+        </label>
+        <p class="hint" id="mealHint"></p>
+      </section>
+
+      <section class="card">
+        <h2>5. Trabajo desde casa</h2>
+        <p class="hint">Lo que pagás vos y el empleador no te cubre. Solo cuenta si tenés días en casa.</p>
+        <label class="row">Equipamiento (computadora, silla, escritorio)
+          <input type="number" name="homeOffice.equipment" min="0" step="100">
+        </label>
+        <label class="row">Lo amortizás en (meses)
+          <input type="number" name="homeOffice.equipmentMonths" min="1" step="1">
+        </label>
+        <label class="row">Internet por mes (la parte por trabajar)
+          <input type="number" name="homeOffice.internet" min="0" step="50">
+        </label>
+        <label class="row">Luz, calefacción, aire por mes (extra)
+          <input type="number" name="homeOffice.utilities" min="0" step="50">
+        </label>
+        <label class="row">Otros gastos por mes
+          <input type="number" name="homeOffice.other" min="0" step="50">
+        </label>
+        <label class="row">Lo que te reintegra el empleador por mes
+          <input type="number" name="homeOffice.reimbursement" min="0" step="50">
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>6. Contrato laboral</h2>
+        <label class="row">Tipo de contrato
+          <select name="contract.type" id="contractType"></select>
+        </label>
+        <label class="row">Ingreso mensual (sueldo o facturación, opcional)
+          <input type="number" name="contract.income" min="0" step="1000">
+        </label>
+        <div id="contractExtra">
+          <label class="row">Aportes BPS y FONASA por mes
+            <input type="number" name="contract.contributions" min="0" step="100">
+          </label>
+          <label class="row">Contador por mes
+            <input type="number" name="contract.accountant" min="0" step="100">
+          </label>
+          <label class="row">Otros impuestos por mes (IVA, IRAE, DGI)
+            <input type="number" name="contract.otherTaxes" min="0" step="100">
+          </label>
+          <label class="check"><input type="checkbox" name="contract.countLostBenefits"> Contar el aguinaldo y el salario vacacional que no cobrás</label>
+          <p class="hint">Los aportes y el contador son estimaciones de ejemplo: poné los tuyos. Los valores reales dependen de tu categoría en BPS y DGI.</p>
+        </div>
+        <p class="hint" id="contractHint"></p>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="share" class="ghost">Copiar enlace</button>
+        <button type="button" id="reset" class="ghost">Restablecer</button>
+      </div>
+    </form>
+
+    <aside class="result" id="result" aria-live="polite"></aside>
+  </main>
+
+  <footer class="foot">
+    <p>Estimaciones con precios de <span id="updated"></span>: boleto STM (Intendencia de Montevideo), tarifas suburbanas (MTOP) y nafta Súper (ANCAP). Los demás valores son aproximados y se pueden cambiar. Tus datos quedan solo en tu navegador.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
